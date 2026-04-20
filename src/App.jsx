@@ -75,7 +75,7 @@ export default function App() {
             I
           </div>
           <div>
-            <span className="text-base font-bold text-white">IronPath</span>
+            <span className="text-base font-bold text-white">Ajay Upadhyay</span>
             <span className="ml-1.5 text-xs text-slate-600">· Ajay's Plan</span>
           </div>
         </div>

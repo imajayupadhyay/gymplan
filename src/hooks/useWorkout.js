@@ -59,6 +59,8 @@ export function useWorkout() {
 
   const { start: weekStart, end: weekEnd } = getWeekBounds(today);
 
+  const isSunday = today.getDay() === 0;
+
   const visits = getVisits();
   const completed = getCompleted();
 
@@ -70,7 +72,7 @@ export function useWorkout() {
   const isRestWeek = weeklyVisits >= 3;
 
   const todayVisit = visits[todayStr] || null;
-  const nextWorkoutType = isRestWeek ? null : WORKOUT_TYPES[weeklyVisits % 3];
+  const nextWorkoutType = (isRestWeek || isSunday) ? null : WORKOUT_TYPES[weeklyVisits % 3];
 
   const activeType = todayVisit || nextWorkoutType;
   const todayWorkout = activeType && WORKOUT_PLAN[weekNum]
@@ -88,6 +90,7 @@ export function useWorkout() {
   function logTodayVisit() {
     if (visits[todayStr]) return;
     if (!nextWorkoutType) return;
+    if (isSunday) return;
     setVisit(todayStr, nextWorkoutType);
     refresh();
   }
@@ -128,6 +131,7 @@ export function useWorkout() {
     todayWorkout,
     nextWorkoutType,
     isRestWeek,
+    isSunday,
 
     visits,
     currentStreak,

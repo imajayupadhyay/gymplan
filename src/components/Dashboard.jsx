@@ -30,6 +30,7 @@ export default function Dashboard({ workout, onNavigate, onViewDate }) {
     todayWorkout,
     nextWorkoutType,
     isRestWeek,
+    isSunday,
     currentStreak,
     totalVisits,
     weeklyVisits,
@@ -66,6 +67,7 @@ export default function Dashboard({ workout, onNavigate, onViewDate }) {
         todayWorkout={todayWorkout}
         todayProgress={todayProgress}
         isRestWeek={isRestWeek}
+        isSunday={isSunday}
         onLogVisit={handleLogVisit}
         onStartWorkout={() => onNavigate('workout')}
         onUnlog={unlogTodayVisit}

@@ -42,10 +42,26 @@ export default function TodayCard({
   todayWorkout,
   todayProgress,
   isRestWeek,
+  isSunday,
   onLogVisit,
   onStartWorkout,
   onUnlog,
 }) {
+  if (isSunday && !todayVisit) {
+    return (
+      <div className="bg-[#12121a] border border-[#252535] rounded-3xl p-6 text-center">
+        <div className="text-4xl mb-3">😴</div>
+        <h2 className="text-lg font-bold text-slate-100 mb-1">Sunday Rest Day</h2>
+        <p className="text-sm text-slate-400 leading-relaxed">
+          Sundays are always off. Rest, recover, and come back strong on Monday.
+        </p>
+        <div className="mt-4 px-4 py-2 bg-[#1a1a26] border border-[#252535] rounded-xl text-slate-500 text-sm">
+          Muscles grow during rest, not during training 🧬
+        </div>
+      </div>
+    );
+  }
+
   if (isRestWeek && !todayVisit) {
     return (
       <div className="bg-[#12121a] border border-[#252535] rounded-3xl p-6 text-center">
